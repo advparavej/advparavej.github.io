@@ -2,6 +2,7 @@
   "developerName": "Paravej Alam",
   "email": "jmdparavej@gmail.com",
   "apps": [
-    { "name": "Color Sort Mania", "playUrl": "" }
+    { "name": "Color Sort Mania", "playUrl": "" },
+    { "name": "Bubble Dhamaka", "playUrl": "" }
   ]
 }
