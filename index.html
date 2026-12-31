@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Sort Mania – Free puzzle game for Android</title>
+<meta name="description" content="Color Sort Mania is a free color sorting puzzle game for Android.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1e1656;--panel:#2c2275;--ink:#fff;--soft:#c9c3f5;--sun:#ffc933}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 Nunito,system-ui,sans-serif}
+main,footer{max-width:900px;margin:auto;padding:24px}
+h1,h2,.btn{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1}
+.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between;padding:40px 0}
+.info{flex:1 1 300px}
+.icon{width:128px;height:128px;border-radius:28px;box-shadow:0 8px 0 #120c3a;margin-bottom:24px}
+h1{font-size:clamp(2.6rem,9vw,4rem);font-weight:800}
+.info p{color:var(--soft);margin:12px 0 24px;max-width:34ch}
+.btn{display:inline-block;background:var(--sun);color:#2a1c00;padding:12px 26px;border:0;border-radius:14px;font-size:1.15rem;font-weight:800;text-decoration:none;box-shadow:0 5px 0 #b98700;cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b98700}
+.demo{flex:1 1 300px;background:var(--panel);border-radius:24px;padding:24px;text-align:center}
+#tubes{display:flex;justify-content:center;gap:16px;margin:28px 0 16px}
+.tube{width:52px;height:188px;padding:4px;display:flex;flex-direction:column-reverse;gap:2px;background:#ffffff14;border:3px solid #ffffff80;border-top:0;border-radius:0 0 28px 28px;cursor:pointer;transition:transform .15s}
+.tube.on{transform:translateY(-14px);border-color:var(--sun)}
+.tube i{width:40px;height:42px;flex:none;border-radius:50%}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#msg{min-height:1.6em;color:var(--soft);margin-bottom:14px}
+h2{font-size:1.8rem;margin:24px 0 8px}
+ul{padding-left:20px;color:var(--soft)}
+footer{border-top:1px solid #ffffff26;color:var(--soft);margin-top:32px}
+a{color:var(--sun)}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px}
+.app{display:flex;gap:16px;background:var(--panel);border-radius:18px;padding:16px}
+.app img{width:72px;height:72px;border-radius:16px}
+.app p{color:var(--soft);margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="info">
+      <!-- Apna app icon "icon.png" naam se isi folder mein upload karein -->
+      <img class="icon" src="icon.png" alt="Color Sort Mania app icon" onerror="this.onerror=null;this.src=fallbackIcon">
+      <h1>Color Sort Mania</h1>
+      <p>A free puzzle game for Android. Sort the colors until every tube holds just one.</p>
+      <!-- Play Store link milne par neeche PLAY_URL mein daalein -->
+      <a class="btn" id="play" hidden>Get it on Google Play</a>
+      <strong id="soon">Coming soon on Android</strong>
+    </div>
+    <div class="demo">
+      <h2>Try it here</h2>
+      <p>Tap a tube, then tap where the top ball should go.</p>
+      <div id="tubes"></div>
+      <p id="msg" aria-live="polite"></p>
+      <button class="btn" id="reset">Restart</button>
+    </div>
+  </section>
+  <h2>How to play</h2>
+  <ul>
+    <li>Move one ball at a time from the top of a tube.</li>
+    <li>A ball can go into an empty tube or onto the same color.</li>
+    <li>Each tube holds four balls.</li>
+  </ul>
+  <h2>More apps</h2>
+  <div class="apps">
+    <article class="app">
+      <img src="bubble-icon.png" alt="Bubble Blast icon" onerror="this.onerror=null;this.src=this.dataset.f" data-f="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230f8fb3'/><text x='50' y='68' font-size='52' text-anchor='middle'>🫧</text></svg>">
+      <div><h3>Bubble Blast</h3><p>A bubble popping arcade game.</p><strong>Coming soon</strong></div>
+    </article>
+    <article class="app">
+      <img src="diary-icon.png" alt="Court Diary Pro icon" onerror="this.onerror=null;this.src=this.dataset.f" data-f="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%237a3b2e'/><text x='50' y='68' font-size='52' text-anchor='middle'>⚖️</text></svg>">
+      <div><h3>Court Diary Pro</h3><p>A diary for advocates: cause list, case dates and daily proceedings.</p><strong>Coming soon</strong></div>
+    </article>
+  </div>
+</main>
+<footer>
+  <a href="privacy.html">Privacy Policy</a>
+  <p id="contact" hidden>Contact: <a></a></p>
+</footer>
+<script>
+var PLAY_URL = "";   // Play Store link yahan
+var EMAIL = "";      // contact email yahan
+
+var fallbackIcon = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#6a4cf5"/><g fill="none" stroke="#fff" stroke-width="4"><path d="M18 18v54a12 12 0 0024 0V18M58 18v54a12 12 0 0024 0V18"/></g><g fill="#ffc933"><circle cx="30" cy="71" r="9"/><circle cx="30" cy="52" r="9"/></g><g fill="#ff5c7a"><circle cx="70" cy="71" r="9"/><circle cx="70" cy="52" r="9"/><circle cx="70" cy="33" r="9"/></g></svg>');
+
+if (PLAY_URL) { play.href = PLAY_URL; play.hidden = false; soon.hidden = true; }
+if (EMAIL) { var a = contact.querySelector("a"); a.href = "mailto:" + EMAIL; a.textContent = EMAIL; contact.hidden = false; }
+
+var colors = ["#ff5c7a", "#ffc933", "#35d6c0"], state, picked;
+function start() {
+  state = [[0,1,2,0], [1,2,0,1], [2,0,1,2], [], []];
+  picked = null; msg.textContent = ""; draw();
+}
+function draw() {
+  tubes.innerHTML = "";
+  state.forEach(function (t, i) {
+    var b = document.createElement("button");
+    b.className = "tube" + (picked === i ? " on" : "");
+    b.setAttribute("aria-label", "Tube " + (i + 1) + ", " + t.length + " balls");
+    t.forEach(function (c) {
+      var ball = document.createElement("i");
+      ball.style.background = colors[c];
+      b.appendChild(ball);
+    });
+    b.onclick = function () { tap(i); };
+    tubes.appendChild(b);
+  });
+}
+function tap(i) {
+  msg.textContent = "";
+  if (picked === null) { if (state[i].length) picked = i; }
+  else if (picked === i) picked = null;
+  else {
+    var from = state[picked], to = state[i];
+    if (to.length < 4 && (!to.length || to[to.length-1] === from[from.length-1])) to.push(from.pop());
+    else msg.textContent = "That ball can't go there.";
+    picked = null;
+  }
+  draw();
+  var won = state.every(function (t) {
+    return !t.length || (t.length === 4 && t.every(function (c) { return c === t[0]; }));
+  });
+  if (won) msg.textContent = "Solved! Nicely sorted.";
+}
+reset.onclick = start;
+start();
+// GitHub ki har public repo jisme topic "app" ho, yahan apne aap dikhegi
+fetch("https://api.github.com/users/advparavej/repos?per_page=100&sort=updated")
+  .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+  .then(function (repos) {
+    var list = document.querySelector(".apps");
+    function key(t) { return t.toLowerCase().replace(/[^a-z0-9]/g, ""); }
+    repos.filter(function (r) { return (r.topics || []).indexOf("app") > -1; }).forEach(function (r) {
+      var name = r.name.replace(/[-_]/g, " ");
+      if (key(name) === "colorsortmania") return;
+      var card = document.createElement("article");
+      card.className = "app";
+      card.innerHTML = "<img><div><h3></h3><p></p><a></a></div>";
+      var img = card.querySelector("img"), link = card.querySelector("a");
+      img.alt = name + " icon";
+      img.onerror = function () { img.onerror = null; img.src = fallbackIcon; };
+      img.src = "https://raw.githubusercontent.com/advparavej/" + r.name + "/HEAD/icon.png";
+      card.querySelector("h3").textContent = name;
+      card.querySelector("p").textContent = r.description || "";
+      if (r.homepage) { link.href = r.homepage; link.textContent = "Get the app"; }
+      else link.textContent = "Coming soon";
+      var old = Array.prototype.find.call(list.children, function (c) { return key(c.querySelector("h3").textContent) === key(name); });
+      if (old) list.replaceChild(card, old); else list.appendChild(card);
+    });
+  })
+  .catch(function (e) { console.warn("GitHub apps load nahi hue", e); });
+</script>
+</body>
+</html>
